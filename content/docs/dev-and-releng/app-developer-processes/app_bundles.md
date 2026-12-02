@@ -21,12 +21,8 @@ For example, `security-bundle` groups the security apps.
 It has been decided for App Bundles to carry the `-bundle` prefix in order to distinguish them from regular apps, see
 the [PDR](https://intranet.giantswarm.io/docs/product/pdr/008_app_bundle_naming/).
 
-**Note**, as you may notice the `security-pack` referenced in this doc, for whatever reason, is not compliant with
-these rules yet, do not be suggested by it and please stick to the PDR demands.
-
-What may seem as another exception are `default-apps-PROVIDER` apps. These however are subject to a bit different rules,
-as being used in a different ways than usual apps, no matter bundled or not. See the reasoning behind these apps in
-the previous paragraph.
+An exception are the `default-apps-PROVIDER` apps. They follow different rules, as they are used in a different way
+than other apps, bundled or not.
 
 ## Creating a new App Bundle
 
@@ -54,9 +50,12 @@ apps:
     appName: falco
     chartName: falco
     catalog: giantswarm
+    dependsOn:
+      cilium: true
+      kyverno-crds: true
+    createNamespace: true
     enabled: false
-    namespace: security-bundle
-    version: 0.3.2
+    version: 0.15.0
 ```
 
 For each enabled member, the bundle renders:
@@ -69,12 +68,14 @@ For each enabled member, the bundle renders:
 A bundle must meet these requirements:
 
 - It is Flux-style: one `OCIRepository` and one `HelmRelease` per member, no App CRs.
-- Each member is an `apps.<key>` entry in `values.yaml` with at least `chartName` and `version`. A bundle with
+- Each member is an `apps.<key>` entry in `values.yaml`, and its `chartName` is the member chart. A bundle with
   one member uses the same shape.
 - Each member `OCIRepository` carries the label `bundle.giantswarm.io/member-chart: <chartName>`. Only the
   `OCIRepository` carries it, not the member `HelmRelease`.
-- Each member `OCIRepository` takes its version from `spec.ref.tag` or `spec.ref.semver`, not from
-  `spec.ref.digest`.
+- The `OCIRepository` of the bundle itself, in the GitOps repo, takes the bundle version from `spec.ref.tag` or
+  `spec.ref.semver`, not from `spec.ref.digest`.
+
+An excerpt of the member `OCIRepository` template, inside the loop over `apps`:
 
 ```yaml
 apiVersion: source.toolkit.fluxcd.io/v1
