@@ -33,7 +33,7 @@ The `App` custom resource from the app platform (app-operator, App Catalogues). 
 
 ### App Bundle
 
-A Helm chart that deploys a group of apps as one app. A Flux-style bundle renders one `OCIRepository` and one `HelmRelease` per bundle member; an older bundle renders App CRs. See [App Bundles](/docs/dev-and-releng/app-developer-processes/app_bundles/).
+A Helm chart that deploys a group of apps as one app. A Flux-style bundle renders one `OCIRepository` and one `HelmRelease` per bundle member; an older bundle renders App CRs. See [App Bundles]({{< relref "/docs/dev-and-releng/app-developer-processes/app_bundles" >}}).
 
 ### App Catalogue
 

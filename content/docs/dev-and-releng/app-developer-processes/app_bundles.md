@@ -57,6 +57,9 @@ apps:
     version: 0.15.0
 ```
 
+A member that is disabled by default, like `falco` here, can still be reserved: the reservation check
+renders the bundle with that member enabled.
+
 For each enabled member, the bundle renders:
 
 - an `OCIRepository` that serves the member chart from `chartName` at `version`,
