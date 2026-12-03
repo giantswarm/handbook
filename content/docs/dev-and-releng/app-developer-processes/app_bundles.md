@@ -7,12 +7,12 @@ classification: public
 ## Overview
 
 An App Bundle is a Helm chart that deploys a group of apps as one app, to the user and to the system. Instead
-of the resources of one application, it renders one Flux `OCIRepository` and one Flux `HelmRelease` per member
-app, optionally with the ConfigMaps and Secrets that hold their values. helm-controller then installs each
+of the resources of one application, it renders one Flux `OCIRepository` and one Flux `HelmRelease` per bundle
+member, optionally with the ConfigMaps and Secrets that hold their values. helm-controller then installs each
 member like any other Flux `HelmRelease`.
 
-Older bundles render App CRs instead, which app-operator installs. New bundles are Flux-style, and only a
-Flux-style bundle supports [reservations of a member app](#reservations-of-a-member-app).
+Some bundles, for example `auth-bundle`, still render App CRs, which app-operator installs. New bundles are
+Flux-style, and only a Flux-style bundle supports [reservations of a bundle member](#reservations-of-a-bundle-member).
 
 For example, `security-bundle` groups the security apps.
 
@@ -20,9 +20,6 @@ For example, `security-bundle` groups the security apps.
 
 It has been decided for App Bundles to carry the `-bundle` prefix in order to distinguish them from regular apps, see
 the [PDR](https://intranet.giantswarm.io/docs/product/pdr/008_app_bundle_naming/).
-
-An exception are the `default-apps-PROVIDER` apps. They follow different rules, as they are used in a different way
-than other apps, bundled or not.
 
 ## Creating a new App Bundle
 
@@ -34,10 +31,12 @@ and tested, not from Helm.
 
 ## Installing an App Bundle
 
-The installation process for bundles can be found in the [public docs](https://docs.giantswarm.io/tutorials/fleet-management/app-platform/app-bundle/). Go there to understand:
+A Flux-style bundle goes into the GitOps repo as an `OCIRepository` and a `HelmRelease`. The bundle takes
+`clusterID`, and its member `HelmRelease`s use the `<clusterID>-kubeconfig` Secret of the cluster.
 
-- the components the installation involves
-- the configurational demands by these components
+The installation of a bundle that renders App CRs is in the
+[public docs](https://docs.giantswarm.io/tutorials/fleet-management/app-platform/app-bundle/). That page covers
+App CR bundles only.
 
 ## Members
 
@@ -74,10 +73,15 @@ A bundle must meet these requirements:
   `OCIRepository` carries it, not the member `HelmRelease`.
 - The `OCIRepository` of the bundle itself, in the GitOps repo, takes the bundle version from `spec.ref.tag` or
   `spec.ref.semver`, not from `spec.ref.digest`.
+- The bundle chart can be pulled with no credentials, as devctl reads the registry anonymously.
+- The URL of each member `OCIRepository` is the path where the CI of the member chart pushes the dev builds of
+  its branches. A reservation changes only `spec.ref`.
 
-An excerpt of the member `OCIRepository` template, inside the loop over `apps`:
+An excerpt of the member `OCIRepository` template, inside the loop over `apps`. `$appName` adds the cluster
+prefix, which `dependsOn` relies on:
 
 ```yaml
+{{- $appName := include "app.name" (dict "app" .appName "cluster" $.Values.clusterID "ns" $.Release.Namespace) }}
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
@@ -93,7 +97,7 @@ spec:
 
 ## User Values
 
-Each member app in the bundle needs to be configurable. The bundle takes the values under `userConfig.<key>`,
+Each bundle member needs to be configurable. The bundle takes the values under `userConfig.<key>`,
 renders them into a ConfigMap or a Secret per member, and the member `HelmRelease` reads it with
 `spec.valuesFrom`. This relies heavily on Helm templating, so take care, and ideally add test coverage for it.
 
@@ -107,9 +111,14 @@ userConfig:
             enabled: true
 ```
 
-## Reservations of a member app
+A bundle that renders App CRs differs in two points: each child App CR needs the label
+`giantswarm.io/managed-by: <bundle release name>`, and it takes `userConfig.<key>.configMap.values` as a YAML
+string (`values: |`), not as a map. See the [public docs](https://docs.giantswarm.io/tutorials/fleet-management/app-platform/app-bundle/)
+for the rest.
 
-A developer can test the dev build of one member app on a testing management cluster without a dev release
+## Reservations of a bundle member
+
+A developer can test the dev build of one bundle member on a testing management cluster without a dev release
 of the bundle: the reservation finds the member `OCIRepository` by the `bundle.giantswarm.io/member-chart`
 label and points it at the dev builds of a branch. So a bundle that misses the label, or renders App CRs, does
 not support it. See [Reservations](https://intranet.giantswarm.io/docs/dev-and-releng/how-to-deploy-to-a-management-cluster/reservations/#bundle-members).
