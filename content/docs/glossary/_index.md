@@ -31,6 +31,10 @@ A deliberately general shorthand term (synonymous for "application") for managed
 
 The `App` custom resource from the app platform (app-operator, App Catalogues). Being deprecated.
 
+### App Bundle
+
+A Helm chart that deploys a group of apps as one app. A Flux-style bundle renders one `OCIRepository` and one `HelmRelease` per bundle member; an older bundle renders App CRs. See [App Bundles]({{< relref "/docs/dev-and-releng/app-developer-processes/app_bundles" >}}).
+
 ### App Catalogue
 
 A curated collection of apps available for installation, e.g. the "Giant Swarm Catalogue" or "Control Plane Catalogue."
@@ -54,6 +58,10 @@ A grouping of multiple teams around a shared domain, e.g. the "Kubernetes as a S
 ### Backstage
 
 An open-source developer portal (by Spotify) that Giant Swarm uses as the foundation for its internal developer platform. Provides a service catalogue, AI chat assistant, and self-service deployment workflows for customers.
+
+### Bundle member
+
+One app that an App Bundle deploys, listed as an `apps.<key>` entry in the bundle's `values.yaml`. A member reservation points its `OCIRepository` at the dev builds of a branch.
 
 ---
 
