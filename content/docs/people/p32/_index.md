@@ -11,6 +11,6 @@ _Information Sources:_
 
 - [Slack Channel](https://app.slack.com/client/T0251EQJH/C0430C5BD9N)
 - [Success Indicators](https://docs.google.com/document/d/1O4MzuQk6FejgfY_FjA76Ku7Lfo4ea5qgCcXkcTVlMFE)
-- Contact Team Up if you have any questions
+- Contact Team Team if you have any questions
 
 
