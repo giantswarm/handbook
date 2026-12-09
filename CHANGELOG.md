@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Team Up is called Team Team again: the people pages and the glossary use the new name.
 - App bundles page: describe the Flux-style bundle (an `OCIRepository` and a `HelmRelease` per member), its requirements and the reservation of a member app. The long App CR sections are replaced by a short note on App CR bundles, and the glossary gets "App Bundle" and "Bundle member".
 - RFC rendering is triggered from giantswarm/rfc with a `render-rfcs` repository_dispatch, sent with the giantswarm-release App token instead of the taylorbot token ([#2280](https://github.com/giantswarm/giantswarm/issues/2280)).
 - Updated stale `master` branch references to `main` in the app-catalog developer process page.

@@ -311,7 +311,7 @@ Management Clusters designated for automated E2E testing. Treated like productio
 
 ### Teams
 
-Giant Swarm organises engineers into named teams. Current active teams: Atlas, Cabbage, Honey Badger, Phoenix, Planeteers, Rocket, Shield, Tenet, and Team Up. There is also a Founders group. Team names are proper nouns — do not substitute synonyms or descriptions (e.g. "Honey Badger" not "Honeybadger").
+Giant Swarm organises engineers into named teams. Current active teams: Atlas, Cabbage, Honey Badger, Phoenix, Planeteers, Rocket, Shield, Tenet, and Team Team. There is also a Founders group. Team names are proper nouns — do not substitute synonyms or descriptions (e.g. "Honey Badger" not "Honeybadger").
 
 ### Tool Call
 
