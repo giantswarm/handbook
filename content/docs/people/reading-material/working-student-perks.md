@@ -20,7 +20,7 @@ classification: public
 1. Name your request in the details section as following: First set-up Working Student
 1. Upload your receipts to Spendesk
 
-If you have any questions feel free to contact Team Up.
+If you have any questions feel free to contact Team Team.
 
 **Also**
 
@@ -37,7 +37,7 @@ If you have any questions feel free to contact Team Up.
 
 🏝 paid holiday
 
-As a working student in Germany, you are entitled to paid vacation days, just like regular employees (20 days for full time work). The number of days you get depends on how many days per week you work, e.g. if you work 3 days per week: 12 (20/5*3) vacation days per year. If you would like to take more holiday or have further questions feel free to ask Team Up.
+As a working student in Germany, you are entitled to paid vacation days, just like regular employees (20 days for full time work). The number of days you get depends on how many days per week you work, e.g. if you work 3 days per week: 12 (20/5*3) vacation days per year. If you would like to take more holiday or have further questions feel free to ask Team Team.
 
 🗣 EAP
 
