@@ -147,6 +147,10 @@ Workload clusters provisioned with three control plane nodes instead of one, pro
 
 A system that manages identity and provides authentication services to other applications. Giant Swarm uses Azure AD and GitHub as IdPs for SSO.
 
+### Incident Coordinator
+
+The person who drives a P1 incident and talks to the customer, while one or more operations engineers investigate. Escalate to the `incident_coordinators` group in incident.io to bring one in.
+
 ### Installation
 
 The overall environment managed for a customer — the landing zone Giant Swarm provisions to run customer workloads, including cloud provider accounts.
@@ -248,6 +252,10 @@ A Kubernetes pattern — a custom controller that encodes operational knowledge 
 ---
 
 ## P
+
+### P1 / P2
+
+The two incident severities. A P1 (critical) impairs a customer's production system and follows the P1 process with an Incident Coordinator. A P2 (routine) is any other incident.
 
 ### Platform Engineer (PE)
 
