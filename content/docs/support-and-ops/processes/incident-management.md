@@ -9,6 +9,8 @@ classification: public
 
 This page answers questions that on-call engineers ask while they handle an incident. It doesn't repeat the full process. For that, read the [incident process](https://docs.giantswarm.io/support/incident-process/) in our public docs and follow the [P1 checklist runbook](https://intranet.giantswarm.io/docs/support-and-ops/runbooks/p1-debugging-checklist/) during an incident.
 
+The formal description of the process, with its steps and roles, is [P1 incident management](https://intranet.giantswarm.io/docs/support-and-ops/processes/p1-incident-management/) in the Intranet.
+
 ## What are the P1 and P2 severities?
 
 There are only two severities. A critical incident (P1) impairs a customer's production system. A routine incident (P2) is any other incident. It doesn't impact production and follows a simpler process.
