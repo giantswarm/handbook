@@ -12,7 +12,7 @@ You are generally expected to be reachable for emergencies during your P32 day. 
 
 # Reaching Engineers
 
-Engineers are available through [Opsgenie](https://giantswarm.app.opsgenie.com/alert/list). Reaching out can easily be done by creating an `alert` through the Opsgenie UI and assigning the person you need to contact.
+Engineers are available through [PagerDuty](https://giantswarm.eu.pagerduty.com). Reaching out can easily be done by creating an incident through the PagerDuty UI and assigning the person you need to contact.
 
 # General Outreach
 

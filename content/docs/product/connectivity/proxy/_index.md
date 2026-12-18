@@ -42,7 +42,7 @@ Every pod within a Kubernetes cluster need a valid proxy configuration if the po
 On a `MC` there are a lot of components where access to an external systems is needed:
 
 - `Flux` need access to `github.com`
-- The entire monitoring and alerting stack need access to `opsgenie`, `grafana`, ...
+- The entire monitoring and alerting stack need access to `pagerduty` (`events.eu.pagerduty.com`), `cronitor` (`cronitor.link`), `grafana`, ...
 - App platform components need access to an OCI artifact system (e.g. `github.com`, `azure`)
 - The `CAPI` infrastructure providers (e.g. `CAPZ`, `CAPA` or `CAPVCD`) needs access to the corresponding infrastructure API endpoints.
 
