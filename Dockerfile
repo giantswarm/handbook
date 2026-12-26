@@ -32,7 +32,7 @@ RUN find /src/public \
   -delete
 
 # use minimal unprivileged nginx alpine image (UID 101, port 8080) for serving static html
-FROM gsoci.azurecr.io/giantswarm/nginx-unprivileged:1.31.10-alpine
+FROM gsoci.azurecr.io/giantswarm/nginx-unprivileged:1.31.11-alpine
 EXPOSE 8080
 USER 0
 
